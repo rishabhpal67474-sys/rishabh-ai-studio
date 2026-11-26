@@ -3,809 +3,217 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080914">
 <title>Rishabh AI Studio</title>
 
 <style>
-:root {
-  --bg:#080914;
-  --panel:#111326;
-  --card:#15182d;
-  --line:#292d49;
-  --purple:#8657ff;
-  --cyan:#16d9e8;
-  --muted:#a3a9c4;
-  --white:#fff;
-}
-
-*{box-sizing:border-box;margin:0;padding:0}
-
-body{
-  background:var(--bg);
-  color:var(--white);
-  font-family:Arial,sans-serif;
-}
-
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-
-.app{display:flex;min-height:100vh}
-
-.sidebar{
-  width:245px;
-  position:fixed;
-  inset:0 auto 0 0;
-  background:#0d0f20;
-  border-right:1px solid var(--line);
-  padding:22px 14px;
-  overflow-y:auto;
-  z-index:10;
-}
-
-.logo{
-  font-size:21px;
-  font-weight:900;
-  padding:12px;
-  margin-bottom:24px;
-}
-
-.logo span{color:var(--purple)}
-
-.menu-title{
-  color:#737b9b;
-  font-size:11px;
-  padding:15px 12px 8px;
-}
-
-.menu button{
-  width:100%;
-  text-align:left;
-  padding:13px;
-  border:0;
-  background:transparent;
-  color:#b5bad0;
-  border-radius:10px;
-  margin-bottom:4px;
-}
-
-.menu button:hover,.menu button.active{
-  background:#22203c;
-  color:white;
-}
-
-.main{
-  margin-left:245px;
-  width:calc(100% - 245px);
-}
-
-.topbar{
-  height:72px;
-  border-bottom:1px solid var(--line);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 25px;
-  position:sticky;
-  top:0;
-  background:#0b0d1c;
-  z-index:5;
-  gap:15px;
-}
-
-.search{
-  width:min(400px,65%);
-  padding:12px 16px;
-  border:1px solid var(--line);
-  border-radius:12px;
-  background:#171a2d;
-  color:white;
-  outline:none;
-}
-
-.profile{font-weight:bold;color:#d4d7ec}
-
-.content{
-  max-width:1450px;
-  margin:auto;
-  padding:28px;
-}
-
-.hero{
-  padding:38px;
-  border:1px solid #38305f;
-  border-radius:23px;
-  background:
-    radial-gradient(circle at 85% 20%,#52319a88,transparent 35%),
-    linear-gradient(120deg,#191832,#101326);
-}
-
-.tag{
-  display:inline-block;
-  color:#c4adff;
-  background:#302454;
-  padding:8px 13px;
-  border-radius:20px;
-  font-size:12px;
-  margin-bottom:18px;
-}
-
-.hero h1{
-  font-size:clamp(34px,6vw,62px);
-  line-height:1.08;
-}
-
-.hero h1 span{
-  color:#a88aff;
-}
-
-.hero p{
-  color:#b2b5cc;
-  line-height:1.7;
-  margin-top:15px;
-  max-width:600px;
-}
-
-.primary,.secondary{
-  border:0;
-  border-radius:11px;
-  padding:13px 18px;
-  font-weight:bold;
-  margin-top:22px;
-  margin-right:8px;
-}
-
-.primary{background:var(--purple);color:white}
-.secondary{background:#242741;color:white;border:1px solid #414565}
-
-.section{margin-top:35px}
-
-.section h2{font-size:22px;margin-bottom:17px}
-
-.stats{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:13px;
-  margin-top:22px;
-}
-
-.stat,.card,.workspace{
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:15px;
-  padding:19px;
-}
-
-.stat small{color:var(--muted)}
-.stat h3{font-size:25px;margin-top:9px}
-
-.grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:15px;
-}
-
-.card{transition:.2s}
-.card:hover{border-color:var(--purple);transform:translateY(-3px)}
-
-.card .icon{font-size:29px;margin-bottom:13px}
-.card h3{font-size:16px;margin-bottom:9px}
-.card p{font-size:13px;color:var(--muted);line-height:1.6;min-height:42px}
-
-.card button{
-  width:100%;
-  margin-top:17px;
-  padding:11px;
-  border:1px solid #474267;
-  background:#25203e;
-  color:white;
-  border-radius:9px;
-}
-
-.card button:hover{background:var(--purple)}
-
-.workspace{
-  display:none;
-  margin-top:25px;
-  padding:25px;
-}
-
-.workspace.show{display:block}
-
-.workspace h2{margin-bottom:15px}
-
-.field{
-  width:100%;
-  background:#090d1b;
-  border:1px solid #383d5c;
-  color:white;
-  padding:13px;
-  border-radius:10px;
-  margin:10px 0;
-  outline:none;
-}
-
-textarea.field{min-height:115px;resize:vertical}
-
-.result{
-  white-space:pre-wrap;
-  background:#090d1b;
-  padding:17px;
-  border:1px solid #383d5c;
-  border-radius:10px;
-  color:#d9d9ed;
-  line-height:1.7;
-  margin-top:15px;
-  min-height:55px;
-}
-
-.tool-actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:9px;
-}
-
-.tool-actions button{
-  background:var(--purple);
-  border:0;
-  color:white;
-  padding:11px 16px;
-  border-radius:9px;
-}
-
-.preview{
-  width:100%;
-  max-height:380px;
-  background:#050610;
-  margin-top:15px;
-  border-radius:12px;
-}
-
-input[type=range]{width:100%;accent-color:var(--purple)}
-
-label{display:block;color:#c6c9dc;margin-top:15px}
-
-.hidden{display:none!important}
-
-footer{
-  text-align:center;
-  padding:35px;
-  color:#858ba6;
-  font-size:12px;
-}
-
-.mobile-nav{display:none}
-
-@media(max-width:950px){
-  .grid{grid-template-columns:repeat(2,1fr)}
-  .stats{grid-template-columns:repeat(2,1fr)}
-}
-
-@media(max-width:650px){
-  .sidebar{display:none}
-  .main{margin:0;width:100%}
-  .topbar{padding:0 13px;height:62px}
-  .content{padding:15px}
-  .hero{padding:27px 20px}
-  .grid{grid-template-columns:1fr}
-  .stats{grid-template-columns:1fr 1fr}
-  .workspace{padding:17px}
-  .mobile-nav{
-    position:fixed;
-    bottom:0;
-    left:0;
-    right:0;
-    height:62px;
-    background:#101225;
-    border-top:1px solid var(--line);
-    display:flex;
-    justify-content:space-around;
-    align-items:center;
-    z-index:20;
-  }
-  .mobile-nav button{
-    background:none;
-    border:0;
-    color:#b5bad0;
-    font-size:12px;
-  }
-  body{padding-bottom:65px}
-}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#080b14;color:#fff}
+header{background:#101525;padding:18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #242b40}
+.logo{color:#a78bfa;font-weight:bold;font-size:21px}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px;background:#111827}
+nav button,.btn{background:#7c3aed;color:white;border:0;padding:11px 15px;border-radius:9px;cursor:pointer}
+.container{padding:20px;max-width:1100px;margin:auto}
+.hero{text-align:center;padding:35px 15px;background:linear-gradient(135deg,#11172d,#32135b);border-radius:18px;margin-bottom:25px}
+.hero h1{font-size:30px;margin-bottom:12px}
+.hero p{color:#c4c7d5;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
+.card{background:#12182a;border:1px solid #252d44;border-radius:15px;padding:22px 14px;text-align:center;cursor:pointer}
+.card:hover{border-color:#a78bfa;transform:translateY(-2px)}
+.icon{font-size:32px;margin-bottom:10px}
+.card p{font-size:13px;color:#a5acc3;margin-top:8px}
+.panel{background:#12182a;padding:20px;border-radius:15px;margin-top:20px}
+input,textarea{width:100%;margin:12px 0;padding:12px;background:#080c18;color:white;border:1px solid #333b52;border-radius:9px}
+textarea{min-height:120px}
+.preview{width:100%;margin-top:15px;border-radius:12px}
+.hidden{display:none}
+.back{margin-bottom:18px;background:#273149}
+footer{text-align:center;color:#929ab0;padding:25px}
 </style>
 </head>
 
 <body>
 
-<div class="app">
-
-<aside class="sidebar">
-  <div class="logo">RISHABH <span>AI</span></div>
-
-  <div class="menu">
-    <div class="menu-title">WORKSPACE</div>
-    <button class="active" onclick="goHome()">🏠 Dashboard</button>
-    <button onclick="openTool('video')">🎬 Video Studio</button>
-    <button onclick="openTool('image')">🖼️ Image Studio</button>
-    <button onclick="openTool('script')">✍️ Script Writer</button>
-
-    <div class="menu-title">AI CREATIVE TOOLS</div>
-    <button onclick="openTool('story')">📖 Story Generator</button>
-    <button onclick="openTool('prompt')">🧠 Prompt Generator</button>
-    <button onclick="openTool('caption')">📝 Caption Maker</button>
-    <button onclick="openTool('hashtags')">#️⃣ Hashtag Maker</button>
-    <button onclick="openTool('ideas')">💡 Content Ideas</button>
-    <button onclick="openTool('voice')">🎙️ Voice Studio</button>
-
-    <div class="menu-title">PROJECTS</div>
-    <button onclick="showProjects()">📁 My Projects</button>
-  </div>
-</aside>
-
-<main class="main">
-
-<header class="topbar">
-  <input class="search" id="search"
-  placeholder="Search your creative tools..."
-  oninput="searchTools()">
-  <div class="profile">RISHABH ✨</div>
+<header>
+<div class="logo">⚡ RISHABH AI</div>
+<div>STUDIO</div>
 </header>
 
-<div class="content" id="home">
+<nav>
+<button onclick="showPage('home')">🏠 Home</button>
+<button onclick="showPage('video')">🎬 Video</button>
+<button onclick="showPage('photo')">🖼️ Photo</button>
+<button onclick="showPage('prompt')">✨ AI Prompt</button>
+<button onclick="showPage('text')">📝 Text</button>
+</nav>
 
-<section class="hero">
-  <div class="tag">⚡ YOUR CREATIVE AI WORKSPACE</div>
-  <h1>Create Without<br><span>Limits.</span></h1>
-  <p>
-    Video editing, image editing, scripts, stories, voice
-    और creative tools — सब एक ही जगह।
-  </p>
-  <button class="primary" onclick="openTool('video')">
-    🚀 Start Creating
-  </button>
-  <button class="secondary" onclick="scrollTools()">
-    Explore Tools
-  </button>
-</section>
+<div class="container">
 
-<section class="stats">
-  <div class="stat"><small>Creative Tools</small><h3>16+</h3></div>
-  <div class="stat"><small>Workspace</small><h3>Ready</h3></div>
-  <div class="stat"><small>Projects Saved</small><h3 id="projectCount">0</h3></div>
-  <div class="stat"><small>Platform</small><h3>Web</h3></div>
-</section>
+<!-- HOME -->
+<section id="home">
 
-<section class="section" id="toolsSection">
-<h2>🔥 Creative Studio</h2>
+<div class="hero">
+<h1>Welcome to Rishabh AI Studio</h1>
+<p>Create • Edit • Design • Innovate</p>
+<p>आपका अपना डिजिटल क्रिएटिव स्टूडियो</p>
+<button class="btn" onclick="showPage('video')">Start Creating</button>
+</div>
 
-<div class="grid" id="toolGrid">
+<h2 style="margin-bottom:15px">🚀 Explore Tools</h2>
 
-<div class="card" data-name="video studio editor trim">
+<div class="grid">
+
+<div class="card" onclick="showPage('video')">
 <div class="icon">🎬</div>
 <h3>Video Studio</h3>
-<p>अपना वीडियो अपलोड करें, Preview देखें और trim करें।</p>
-<button onclick="openTool('video')">Open Studio →</button>
+<p>Video Upload & Preview</p>
 </div>
 
-<div class="card" data-name="image photo filters">
+<div class="card" onclick="showPage('photo')">
 <div class="icon">🖼️</div>
-<h3>Image Studio</h3>
-<p>फोटो अपलोड करें और brightness, contrast व saturation बदलें।</p>
-<button onclick="openTool('image')">Open Studio →</button>
+<h3>Photo Studio</h3>
+<p>Photo Filters</p>
 </div>
 
-<div class="card" data-name="script writer">
-<div class="icon">✍️</div>
-<h3>Script Writer</h3>
-<p>अपने वीडियो के लिए script तैयार करें।</p>
-<button onclick="openTool('script')">Open Tool →</button>
+<div class="card" onclick="showPage('prompt')">
+<div class="icon">✨</div>
+<h3>AI Prompt Lab</h3>
+<p>Prompt Creator</p>
 </div>
 
-<div class="card" data-name="story generator">
-<div class="icon">📖</div>
-<h3>Story Generator</h3>
-<p>नई कहानी और video scenes के ideas बनाएँ।</p>
-<button onclick="openTool('story')">Open Tool →</button>
-</div>
-
-<div class="card" data-name="prompt generator">
-<div class="icon">🧠</div>
-<h3>Prompt Generator</h3>
-<p>AI video और image के लिए detailed prompts बनाएँ।</p>
-<button onclick="openTool('prompt')">Open Tool →</button>
-</div>
-
-<div class="card" data-name="caption maker">
+<div class="card" onclick="showPage('text')">
 <div class="icon">📝</div>
-<h3>Caption Maker</h3>
-<p>Social media के लिए captions तैयार करें।</p>
-<button onclick="openTool('caption')">Open Tool →</button>
+<h3>Text Studio</h3>
+<p>Caption & Ideas</p>
 </div>
 
-<div class="card" data-name="hashtags">
-<div class="icon">#️⃣</div>
-<h3>Hashtag Generator</h3>
-<p>Content category के अनुसार hashtag suggestions पाएँ।</p>
-<button onclick="openTool('hashtags')">Open Tool →</button>
-</div>
-
-<div class="card" data-name="content ideas">
-<div class="icon">💡</div>
-<h3>Content Ideas</h3>
-<p>Reels, Shorts और YouTube के लिए ideas पाएँ।</p>
-<button onclick="openTool('ideas')">Open Tool →</button>
-</div>
-
-<div class="card" data-name="voice text speech">
-<div class="icon">🎙️</div>
-<h3>Voice Studio</h3>
-<p>Browser में उपलब्ध voice से text सुनें।</p>
-<button onclick="openTool('voice')">Open Tool →</button>
-</div>
-
-<div class="card" data-name="thumbnail maker">
+<div class="card" onclick="showPage('thumbnail')">
 <div class="icon">🎨</div>
-<h3>Thumbnail Maker Ideas</h3>
-<p>आकर्षक thumbnail के concepts तैयार करें।</p>
-<button onclick="openTool('thumbnail')">Open Tool →</button>
+<h3>Thumbnail Studio</h3>
+<p>Thumbnail Workspace</p>
 </div>
 
-<div class="card" data-name="shorts reels">
-<div class="icon">📱</div>
-<h3>Shorts Maker Ideas</h3>
-<p>Short-form videos की planning करें।</p>
-<button onclick="openTool('shorts')">Open Tool →</button>
-</div>
-
-<div class="card" data-name="game creator">
-<div class="icon">🎮</div>
-<h3>Game Creator Ideas</h3>
-<p>अपने browser game के concepts तैयार करें।</p>
-<button onclick="openTool('game')">Open Tool →</button>
+<div class="card" onclick="showPage('projects')">
+<div class="icon">📁</div>
+<h3>My Projects</h3>
+<p>Your Workspace</p>
 </div>
 
 </div>
 </section>
 
-<div class="workspace" id="workspace">
-<h2 id="toolTitle">Creative Tool</h2>
-<div id="toolBody"></div>
-<button class="secondary" onclick="closeTool()">← Back to Dashboard</button>
+<!-- VIDEO PAGE -->
+<section id="video" class="hidden">
+<button class="btn back" onclick="showPage('home')">← Back Home</button>
+<div class="panel">
+<h2>🎬 Video Studio</h2>
+<p style="margin-top:10px;color:#aaa">अपना वीडियो चुनें और प्रीव्यू देखें।</p>
+<input type="file" accept="video/*" id="videoFile">
+<video id="videoPreview" controls class="preview hidden"></video>
 </div>
+</section>
 
-<section class="section" id="projects">
-<h2>📁 My Saved Projects</h2>
-<div class="result" id="savedProjects">अभी कोई project save नहीं है।</div>
+<!-- PHOTO PAGE -->
+<section id="photo" class="hidden">
+<button class="btn back" onclick="showPage('home')">← Back Home</button>
+<div class="panel">
+<h2>🖼️ Photo Studio</h2>
+<input type="file" accept="image/*" id="photoFile">
+<img id="photoPreview" class="preview hidden">
+<br><br>
+<button class="btn" onclick="filterPhoto()">✨ Apply Filter</button>
+<button class="btn" onclick="resetPhoto()">Reset</button>
+</div>
+</section>
+
+<!-- PROMPT PAGE -->
+<section id="prompt" class="hidden">
+<button class="btn back" onclick="showPage('home')">← Back Home</button>
+<div class="panel">
+<h2>✨ AI Prompt Lab</h2>
+<textarea id="promptText" placeholder="अपना AI Prompt यहाँ लिखें..."></textarea>
+<button class="btn" onclick="copyText('promptText')">Copy Prompt</button>
+</div>
+</section>
+
+<!-- TEXT PAGE -->
+<section id="text" class="hidden">
+<button class="btn back" onclick="showPage('home')">← Back Home</button>
+<div class="panel">
+<h2>📝 Text Studio</h2>
+<textarea id="captionText" placeholder="अपना कैप्शन या टेक्स्ट लिखें..."></textarea>
+<button class="btn" onclick="copyText('captionText')">Copy Text</button>
+</div>
+</section>
+
+<!-- THUMBNAIL -->
+<section id="thumbnail" class="hidden">
+<button class="btn back" onclick="showPage('home')">← Back Home</button>
+<div class="panel">
+<h2>🎨 Thumbnail Studio</h2>
+<p style="margin-top:10px">यहाँ हम अगले अपडेट में Thumbnail Design Tool बनाएँगे।</p>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="hidden">
+<button class="btn back" onclick="showPage('home')">← Back Home</button>
+<div class="panel">
+<h2>📁 My Projects</h2>
+<p style="margin-top:10px">यहाँ आगे तुम्हारे प्रोजेक्ट्स का सेक्शन बनेगा।</p>
+</div>
 </section>
 
 </div>
 
 <footer>
-© 2026 Rishabh AI Studio · Creative Technology Platform
+<p>© 2026 Rishabh AI Studio</p>
+<p>Made for Creators ⚡</p>
 </footer>
 
-</main>
-</div>
-
-<nav class="mobile-nav">
-<button onclick="goHome()">🏠<br>Home</button>
-<button onclick="scrollTools()">🧰<br>Tools</button>
-<button onclick="openTool('video')">🎬<br>Create</button>
-<button onclick="showProjects()">📁<br>Projects</button>
-</nav>
-
 <script>
-const workspace = document.getElementById("workspace");
-const toolTitle = document.getElementById("toolTitle");
-const toolBody = document.getElementById("toolBody");
 
-let currentVideo = null;
-let currentImage = null;
-
-function goHome(){
-  workspace.classList.remove("show");
-  document.getElementById("home").scrollIntoView();
+function showPage(page){
+document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
+document.getElementById(page).classList.remove("hidden");
+window.scrollTo(0,0);
 }
 
-function scrollTools(){
-  document.getElementById("toolsSection").scrollIntoView({behavior:"smooth"});
+document.getElementById("videoFile").onchange=function(){
+const file=this.files[0];
+if(file){
+const video=document.getElementById("videoPreview");
+video.src=URL.createObjectURL(file);
+video.classList.remove("hidden");
+}
+};
+
+document.getElementById("photoFile").onchange=function(){
+const file=this.files[0];
+if(file){
+const img=document.getElementById("photoPreview");
+img.src=URL.createObjectURL(file);
+img.classList.remove("hidden");
+img.style.filter="none";
+}
+};
+
+function filterPhoto(){
+document.getElementById("photoPreview").style.filter=
+"brightness(1.15) contrast(1.15) saturate(1.4)";
 }
 
-function closeTool(){
-  workspace.classList.remove("show");
+function resetPhoto(){
+document.getElementById("photoPreview").style.filter="none";
 }
 
-function openTool(name){
-  workspace.classList.add("show");
-  toolTitle.textContent = "Rishabh AI Studio / " + name.toUpperCase();
-
-  let content = "";
-
-  if(name === "video"){
-    content = `
-      <p>अपना video चुनें। यह आपके browser में preview होगा।</p>
-      <input class="field" type="file" accept="video/*" onchange="loadVideo(event)">
-      <video id="videoPreview" class="preview" controls></video>
-      <label>Start Time (seconds)</label>
-      <input class="field" type="number" id="startTime" min="0" value="0">
-      <label>End Time (seconds)</label>
-      <input class="field" type="number" id="endTime" min="0" value="10">
-      <div class="tool-actions">
-        <button onclick="setVideoTrim()">Set Trim Preview</button>
-        <button onclick="saveProject('Video editing project')">Save Project</button>
-      </div>
-      <p class="result">Note: यह preview और trim selection tool है। Final video export अभी शामिल नहीं है।</p>
-    `;
-  }
-
-  else if(name === "image"){
-    content = `
-      <p>अपनी photo चुनें और filters बदलें।</p>
-      <input class="field" type="file" accept="image/*" onchange="loadImage(event)">
-      <img id="imagePreview" class="preview hidden">
-      <label>Brightness</label>
-      <input type="range" min="0" max="200" value="100" oninput="imageFilter()">
-      <label>Contrast</label>
-      <input type="range" min="0" max="200" value="100" oninput="imageFilter()">
-      <label>Saturation</label>
-      <input type="range" min="0" max="200" value="100" oninput="imageFilter()">
-      <div class="tool-actions">
-        <button onclick="downloadImage()">Download Edited Image</button>
-      </div>
-    `;
-  }
-
-  else if(name === "voice"){
-    content = `
-      <textarea class="field" id="voiceText" placeholder="यहाँ अपना text लिखें..."></textarea>
-      <label>Voice</label>
-      <select class="field" id="voiceSelect"></select>
-      <div class="tool-actions">
-        <button onclick="speakText()">▶ Speak Text</button>
-        <button onclick="speechSynthesis.cancel()">Stop</button>
-      </div>
-      <p class="result">यह आपके browser की उपलब्ध Text-to-Speech आवाज़ का उपयोग करता है।</p>
-    `;
-  }
-
-  else {
-    const configs = {
-      script:["AI Script Writer","अपने video का topic लिखें...","script"],
-      story:["AI Story Generator","कहानी का विषय लिखें...","story"],
-      prompt:["AI Prompt Generator","Image या video का विषय लिखें...","prompt"],
-      caption:["Caption Maker","अपने video का विषय लिखें...","caption"],
-      hashtags:["Hashtag Generator","अपनी content category लिखें...","hashtags"],
-      ideas:["Content Ideas","अपना channel या category लिखें...","ideas"],
-      thumbnail:["Thumbnail Idea Maker","अपने video का विषय लिखें...","thumbnail"],
-      shorts:["Shorts Idea Maker","अपनी video category लिखें...","shorts"],
-      game:["Game Creator Ideas","किस तरह का game बनाना चाहते हैं?","game"]
-    };
-
-    const c = configs[name] || configs.ideas;
-
-    content = `
-      <p>${c[0]} — अपना विषय लिखें।</p>
-      <textarea class="field" id="generatorInput" placeholder="${c[1]}"></textarea>
-      <div class="tool-actions">
-        <button onclick="generateText('${c[2]}')">✨ Generate</button>
-        <button onclick="saveGenerated()">💾 Save Project</button>
-        <button onclick="copyResult()">📋 Copy</button>
-      </div>
-      <div class="result" id="generatedResult">आपका result यहाँ दिखाई देगा।</div>
-    `;
-  }
-
-  toolBody.innerHTML = content;
-  workspace.scrollIntoView({behavior:"smooth"});
-
-  if(name === "voice") loadVoices();
+function copyText(id){
+const text=document.getElementById(id).value;
+if(!text){alert("पहले टेक्स्ट लिखें");return;}
+navigator.clipboard.writeText(text)
+.then(()=>alert("Copied Successfully!"))
+.catch(()=>alert("Copy नहीं हुआ, टेक्स्ट मैन्युअली कॉपी करें।"));
 }
 
-function generateText(type){
-  const input = document.getElementById("generatorInput").value.trim();
-  if(!input){alert("पहले अपना विषय लिखें।");return;}
-
-  const templates = {
-    script:
-`VIDEO SCRIPT
-Topic: ${input}
-
-HOOK:
-क्या आपने कभी इस विषय के बारे में सोचा है?
-
-INTRO:
-आज हम आपको ${input} के बारे में बताएँगे।
-
-MAIN CONTENT:
-1. सबसे पहले विषय का परिचय दें।
-2. इसके तीन महत्वपूर्ण points समझाएँ।
-3. एक interesting example दें।
-
-ENDING:
-अगर वीडियो पसंद आया हो तो follow और subscribe करें।
-
-Note: यह template-based draft है, वास्तविक AI model output नहीं।`,
-
-    story:
-`STORY CONCEPT: ${input}
-
-Scene 1: मुख्य किरदार का परिचय।
-Scene 2: एक दिलचस्प घटना होती है।
-Scene 3: किरदार एक नई चुनौती का सामना करता है।
-Scene 4: समस्या का समाधान मिलता है।
-Scene 5: एक यादगार ending।
-
-इसे अपनी original कहानी के अनुसार बदलें।`,
-
-    prompt:
-`CREATIVE AI PROMPT
-
-Create an original high-quality visual about: ${input}
-
-Style: Cinematic
-Lighting: Professional soft lighting
-Composition: Balanced framing
-Details: Rich environment and clear subject
-Quality: High detail
-Aspect Ratio: 9:16 vertical
-Camera: Smooth cinematic movement
-
-Make the result visually coherent and original.`,
-
-    caption:
-`${input}
-
-✨ नई शुरुआत, नए ideas और नई creativity!
-आपको यह कैसा लगा? अपनी राय comment में बताएँ।
-
-#CreativeContent #RishabhAIStudio`,
-
-    hashtags:
-`Suggested hashtags for ${input}:
-
-#${input.replace(/[^a-zA-Z0-9]/g,"")}
-#AI
-#AICreator
-#CreativeStudio
-#ContentCreator
-#Reels
-#Shorts
-#DigitalCreator
-#RishabhAIStudio
-
-ये सामान्य suggestions हैं, guaranteed trending hashtags नहीं।`,
-
-    ideas:
-`CONTENT IDEAS: ${input}
-
-1. इस topic के 5 रोचक facts।
-2. एक short tutorial।
-3. एक before-and-after concept।
-4. एक audience challenge।
-5. एक educational short।
-6. एक behind-the-scenes video।
-7. एक original storytelling video।
-8. एक FAQ video।`,
-
-    thumbnail:
-`THUMBNAIL CONCEPT: ${input}
-
-Main Text: बड़ा और स्पष्ट headline
-Background: विषय से संबंधित cinematic scene
-Composition: एक मुख्य focal point
-Lighting: High contrast
-Format: 16:9 YouTube thumbnail
-Keep text readable on mobile.`,
-
-    shorts:
-`SHORTS PLAN: ${input}
-
-0-3 sec: Strong opening hook
-3-8 sec: Main idea
-8-15 sec: Interesting detail
-15-25 sec: Main payoff
-25-30 sec: Short conclusion and call to action
-
-Keep the story original and engaging.`,
-
-    game:
-`GAME CONCEPT: ${input}
-
-Game Title: Original name
-Genre: Choose a suitable genre
-Player Goal: Complete interesting challenges
-Levels: Beginner, Intermediate, Advanced
-Scoring: Points and achievements
-Design: Mobile-friendly browser game
-Next Step: Create a small playable prototype.`
-  };
-
-  document.getElementById("generatedResult").textContent =
-    templates[type] || "No template available.";
-}
-
-function loadVideo(event){
-  const file = event.target.files[0];
-  if(!file)return;
-  if(currentVideo)URL.revokeObjectURL(currentVideo);
-  currentVideo = URL.createObjectURL(file);
-
-  const video = document.getElementById("videoPreview");
-  video.src = currentVideo;
-
-  video.onloadedmetadata = () => {
-    document.getElementById("endTime").value =
-      Math.floor(video.duration);
-  };
-}
-
-function setVideoTrim(){
-  const video = document.getElementById("videoPreview");
-  const start = Number(document.getElementById("startTime").value);
-  const end = Number(document.getElementById("endTime").value);
-
-  if(!video.src || !Number.isFinite(video.duration)){
-    alert("पहले video upload करें।");
-    return;
-  }
-
-  if(start < 0 || end <= start || end > video.duration){
-    alert("सही start और end time डालें।");
-    return;
-  }
-
-  video.currentTime = start;
-  video.play();
-
-  video.ontimeupdate = () => {
-    if(video.currentTime >= end){
-      video.pause();
-      video.ontimeupdate = null;
-    }
-  };
-}
-
-function loadImage(event){
-  const file = event.target.files[0];
-  if(!file)return;
-  if(currentImage)URL.revokeObjectURL(currentImage);
-  currentImage = URL.createObjectURL(file);
-
-  const image = document.getElementById("imagePreview");
-  image.src = currentImage;
-  image.classList.remove("hidden");
-  imageFilter();
-}
-
-function imageFilter(){
-  const img = document.getElementById("imagePreview");
-  if(!img || !img.src)return;
-
-  const sliders = toolBody.querySelectorAll('input[type="range"]');
-  img.style.filt    `brightness(${sliders[0].value}%) contrast(${sliders[1].value}%) saturate(${sliders[2].value}%)`;
-}
-
-function downloadImage(){
-  const img = document.getElementById("imagePreview");
-  if(!img || !img.src || !img.naturalWidth){
-    alert("पहले photo upload करें।");return;
-  }
-
-  const sliders = toolBody.querySelectorAll('input[type="range"]');
-  const canvas = document.createElement("canvas");
-  canvas.width = img.naturalWidth;
-  canvas.height = img.naturalHeight;
-
-  const ctx = canvas.getContext("2d");
-  ctx.filter =
-    `brightness(${sliders[0].value}%) contrast(${sliders[1].value}%) saturate(${sliders[2].value}%)`;
-
-  ctx.drawImage(img,0,0);
-
-  canvas.toBlob(blob=>{
-    if(!blob){alert("Image export नहीं हो सका।");return;}
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "rishabh-edited-image.png";
-    a.click();
-    URL.revokeObjectURL(url);
-  },"image
+</script>
+</body>
+</html>
